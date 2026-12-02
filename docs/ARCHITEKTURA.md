@@ -1,12 +1,12 @@
 # Proponowana architektura i kontrakty
 
-Data: 2 grudnia 2026. Status: projekt rozwiązania. Nazwy klas, metod, tabel i endpointów są planowane; dokument nie potwierdza ich istnienia w repozytorium.
+Data: 2 grudnia 2026. Dokument opisuje model i architekturę docelową. Encje, migracja, API kont oraz rdzeń rezerwacji są już zaimplementowane; pozostałe moduły i endpointy M2/M3 są planowane. Aktualny zakres API kont opisuje [API M1](API_M1.md).
 
 ## 1. Stos i organizacja
 
 Obowiązkowe według PDF: Java, Gradle, Spring Boot. Proponujemy Java 21, Spring MVC, Spring Data JPA, Spring Security, Bean Validation, PostgreSQL, Flyway, JUnit i testy integracyjne PostgreSQL przez Testcontainers. Lokalna baza w Docker Compose; do M3 lokalny odbiornik SMTP, np. Mailpit. Frontend opcjonalny.
 
-Dokumentacja Spring Boot sprawdzona 2 grudnia 2026 wskazuje stabilne 4.2.0 i zgodność z Java 21 oraz Gradle 8.14+ lub 9.x. Bazowy wybór do inicjalizacji: Spring Boot 4.2.0 i Java 21; dokładną wersję Gradle Wrappera oraz obrazu PostgreSQL należy przypiąć w pierwszym działającym szkielecie i zapisać w README. Wersje bibliotek zarządzanych przez Spring Boot przyjmujemy z jego zarządzania zależnościami. Źródło: [Spring Boot System Requirements](https://docs.spring.io/spring-boot/system-requirements.html).
+Projekt używa Spring Boot 4.2.0, Java 21, Gradle Wrapper 9.1.0 i PostgreSQL 17.7. Wersje bibliotek zarządzanych przez Spring Boot przyjmujemy z jego zarządzania zależnościami. Źródło: [Spring Boot System Requirements](https://docs.spring.io/spring-boot/system-requirements.html).
 
 Jeden proces aplikacji i jedna baza. Pakiety według obszarów, ze spójnym przepływem `Controller -> Service -> Repository`:
 
@@ -105,7 +105,7 @@ classDiagram
   Reservation --> ReservationStatus
 ```
 
-Powyższe klasy to model utrwalany. Statystyki i rekomendacje są wynikami obliczeń z tego modelu, nie osobnymi tabelami. Powiadomienia obsługuje `EmailNotificationService`, wywoływany po zdarzeniach `ReservationCreatedEvent` i `ReservationCancelledEvent`, publikowanych przez serwis rezerwacji. Te usługi i zdarzenia uzupełniają model zachowania, ale nie wymagają dodatkowych encji w wersji podstawowej.
+Powyższe klasy to model utrwalany. Statystyki i rekomendacje zaplanowano jako wyniki obliczeń z tego modelu. Planowany `EmailNotificationService` ma obsługiwać zdarzenia `ReservationCreatedEvent` i `ReservationCancelledEvent`, już publikowane przez serwis rezerwacji. Przyszłe usługi nie wymagają dodatkowych encji w wersji podstawowej.
 
 ## 4. Model bazodanowy
 

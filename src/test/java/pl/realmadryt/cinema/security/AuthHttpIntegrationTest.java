@@ -54,6 +54,28 @@ class AuthHttpIntegrationTest {
   var token=csrf();String body="{\"firstName\":\"Anna\",\"lastName\":\"Nowak\",\"email\":\"anna@example.com\",\"password\":\"secure-password\",\"role\":\"ADMIN\"}";
   assertEquals(400,send("/api/auth/register","POST",body,"application/json",token).statusCode());
  }
+ @Test void caseInsensitiveDuplicateEmailIsRejected() throws Exception {
+  var token=csrf();
+  String first="{\"firstName\":\"Anna\",\"lastName\":\"Nowak\",\"email\":\"Anna@Example.com\",\"password\":\"secure-password\"}";
+  String second="{\"firstName\":\"Jan\",\"lastName\":\"Nowak\",\"email\":\"anna@example.com\",\"password\":\"secure-password\"}";
+  assertEquals(201,send("/api/auth/register","POST",first,"application/json",token).statusCode());
+  assertEquals(409,send("/api/auth/register","POST",second,"application/json",token).statusCode());
+  assertEquals(1,db.queryForObject("select count(*) from users where email='anna@example.com'",Integer.class));
+ }
+ @Test void simultaneousRegistrationCreatesOnlyOneAccount() throws Exception {
+  var token=csrf();
+  String body="{\"firstName\":\"Anna\",\"lastName\":\"Nowak\",\"email\":\"anna@example.com\",\"password\":\"secure-password\"}";
+  var ready=new java.util.concurrent.CountDownLatch(2);var start=new java.util.concurrent.CountDownLatch(1);
+  var pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+  try {
+   java.util.concurrent.Callable<Integer> request=()->{ready.countDown();if(!start.await(10,java.util.concurrent.TimeUnit.SECONDS))throw new IllegalStateException("timeout");return send("/api/auth/register","POST",body,"application/json",token).statusCode();};
+   var first=pool.submit(request);var second=pool.submit(request);
+   assertTrue(ready.await(10,java.util.concurrent.TimeUnit.SECONDS));start.countDown();
+   var statuses=java.util.List.of(first.get(15,java.util.concurrent.TimeUnit.SECONDS),second.get(15,java.util.concurrent.TimeUnit.SECONDS));
+   assertTrue(statuses.contains(201),statuses.toString());assertTrue(statuses.contains(409),statuses.toString());
+   assertEquals(1,db.queryForObject("select count(*) from users where email='anna@example.com'",Integer.class));
+  } finally {pool.shutdownNow();}
+ }
  @Test void invalidRegistrationFieldsAreRejected() throws Exception {
   var token=csrf();
   for(String body : java.util.List.of(
