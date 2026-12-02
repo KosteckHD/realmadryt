@@ -53,6 +53,7 @@ classDiagram
     String email
     String passwordHash
     Role role
+    Instant createdAt
     changeContactDetails()
   }
   class Role {
@@ -89,7 +90,7 @@ classDiagram
     ReservationStatus status
     Instant createdAt
     Instant cancelledAt
-    cancel()
+    cancel(Instant now)
   }
   class ReservationStatus {
     <<enumeration>>
@@ -135,7 +136,7 @@ erDiagram
   }
   CATEGORIES {
     bigint id PK
-    text name UK
+    text name
   }
   MOVIE_CATEGORIES {
     bigint movie_id PK,FK
@@ -164,7 +165,7 @@ erDiagram
   }
 ```
 
-Tabela połączeniowa nie wymaga oddzielnej klasy `MovieCategory`, dopóki przypisanie nie ma własnych dodatkowych atrybutów.
+Tabela połączeniowa nie wymaga oddzielnej klasy `MovieCategory`, dopóki przypisanie nie ma własnych dodatkowych atrybutów. Unikalność nazw kategorii zapewnia indeks wyrażenia `lower(name)`, dlatego nie oznaczono kolumny `name` jako osobnego klucza unikalnego.
 
 Reguły migracji V1:
 

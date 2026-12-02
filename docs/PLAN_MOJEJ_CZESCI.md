@@ -42,7 +42,7 @@ Zadanie zespołu: M1-02. Osoba 3 równolegle przygotowuje M1-06 i M1-09.
 - [x] Wykonać migrację V1: siedem tabel wraz z `movie_categories`, ograniczenia, klucze obce i uzgodnione indeksy.
 - [ ] Dodać proste metody domenowe i bezpieczne mapowania JPA. Nie dodawać jeszcze pełnych kontrolerów pozostałych modułów.
 - [x] Ustawić `ddl-auto=validate`; uruchomić pustą bazę, a potem aplikację drugi raz, bez utraty danych i ponownego tworzenia schematu.
-- [ ] Porównać ERD oraz diagram klas z faktycznym kodem i migracją.
+- [x] Porównać ERD oraz diagram klas z faktycznym kodem i migracją.
 - [ ] Udostępnić zespołowi stabilny model; dalsze zmiany uzgadniać, nie przepisywać niezależnie V1.
 
 Warunek odbioru: model całego systemu istnieje w kodzie i bazie, a nie wyłącznie w dokumentacji. Testy osoby 3 potwierdzają między innymi wiele kategorii filmu, dodatnią pojemność sali i poprawne referencje rezerwacji.
