@@ -11,6 +11,7 @@ W ramach prac nad M1 przygotowano model obiektowy i bazodanowy, rejestrację ora
 - [Plan projektu](docs/PLAN_ZESPOLU.md) — wymagania, harmonogram, zadania i kryteria odbioru.
 - [Architektura](docs/ARCHITEKTURA.md) — model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
 - [API M1 i demonstracja](docs/API_M1.md) — endpointy, sesja, CSRF oraz przykłady żądań.
+- [Kontrakty i walidacja kont](docs/KONTRAKTY_UZYTKOWNIKA.md) — DTO użytkownika, reguły walidacji i ich testy.
 
 Zakresy M2 i M3 opisane w planie mają charakter propozycji do uzgodnienia z prowadzącą.
 
