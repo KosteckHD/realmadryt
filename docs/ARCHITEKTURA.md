@@ -181,7 +181,7 @@ Limit x, suma biletów, brak nakładających się seansów i reguły czasu wymag
 
 ## 5. Reguły transakcyjne na M2
 
-### Rezerwacja: właściciel rdzenia - Ty
+### Rezerwacja: reguły transakcyjne
 
 `ReservationService.createForUser(userId, screeningId, ticketCount)` wykonuje w jednej transakcji:
 
@@ -256,7 +256,7 @@ Walidacja startowa: imię i nazwisko po trimowaniu 1-100 znaków, e-mail poprawn
 | Kategorie | `GET/POST /api/categories`, `PUT/DELETE /api/categories/{id}`; `categoryIds` w DTO filmu | Osoba 2 |
 | Sale | `GET/POST /api/rooms`, `GET/PUT/DELETE /api/rooms/{id}` | Osoba 3 |
 | Seanse | `GET/POST /api/screenings`, `GET/PUT/DELETE /api/screenings/{id}`; filtry filmu, sali i czasu | Osoba 3 |
-| Rezerwacje | `POST /api/reservations`, `GET /api/reservations/me`, `GET /api/reservations/{id}`, `POST /api/reservations/{id}/cancel` | Osoba 4; logika serwisu: Ty |
+| Rezerwacje | `POST /api/reservations`, `GET /api/reservations/me`, `GET /api/reservations/{id}`, `POST /api/reservations/{id}/cancel` | Osoba 4; integracja serwisu: zespół |
 | Rekomendacje | `GET /api/recommendations/me` | Osoba 2 |
 | Statystyki | `GET /api/statistics?from=...&to=...` | Osoba 3 |
 | E-mail | Wewnętrzny listener zdarzeń; bez publicznego endpointu wysyłania | Osoba 4 |

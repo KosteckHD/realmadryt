@@ -44,16 +44,16 @@ Na 2-3 grudnia priorytetem jest pełne M1. Jeśli zabraknie czasu, ograniczamy d
 
 ## 3. Podział odpowiedzialności
 
-Osoba 1 to Ty. Pozostałe oznaczenia należy zastąpić nazwiskami lub loginami GitHub. Orientacyjny podział całkowitego wysiłku: Ty 45-50%, osoba 2 około 17-20%, osoba 3 około 18-20%, osoba 4 około 15%. To szacunek zakresu, nie miara liczby commitów.
+Zadania są podzielone na obszary odpowiedzialności. Oznaczenia osób można uzupełnić nazwiskami członków zespołu.
 
-| Osoba | Główna odpowiedzialność | Co dostaje od Ciebie |
+| Osoba | Główna odpowiedzialność | Zakres współpracy |
 | --- | --- | --- |
-| 1 - Ty | Fundament, pełny model, konta i bezpieczeństwo, rdzeń rezerwacji, integracja | Odpowiadasz za wspólne decyzje i usuwanie blokad |
+| 1 | Fundament, model, konta i bezpieczeństwo, rdzeń rezerwacji, integracja | Koordynacja zmian wspólnych i integracja |
 | 2 | Filmy, kategorie, wyszukiwanie i proste rekomendacje | Gotowe encje, baza, role, walidacja i format odpowiedzi |
 | 3 | Sale, seanse i statystyki | Gotowe encje, baza, role i uzgodnione kontrakty rezerwacji |
 | 4 | API rezerwacji, e-maile i materiały demonstracyjne | Gotowa logika rezerwowania z ochroną przed przekroczeniem limitów |
 
-Każdy właściciel rozwija kod swojego modułu, jego testy, dokumentację endpointów i fragment prezentacji. Ty przeglądasz i integrujesz zmiany; nie przejmujesz automatycznie wszystkich testów i opisów kolegów. Każdy powinien umieć wyjaśnić własny kod podczas prezentacji.
+Każdy członek zespołu rozwija przydzielony obszar wraz z testami i dokumentacją. Zespół wspólnie przegląda zmiany, integruje moduły i przygotowuje prezentację.
 
 ## 4. M1: zadania czterech osób
 
@@ -61,19 +61,19 @@ Identyfikatory zadań można skopiować do GitHub Issues. Część M1 została j
 
 | ID | Właściciel | Zadanie i rezultat | Zależność / kryterium odbioru |
 | --- | --- | --- | --- |
-| M1-01 | Ty | Szkielet Spring Boot, Gradle Wrapper, PostgreSQL w Compose, konfiguracja profili i CI | Projekt buduje się Wrapperem; konfiguracja nie zawiera sekretów |
-| M1-02 | Ty | Zamrożenie modelu; wszystkie encje, relacje i migracja V1 | Model pokrywa cały zakres; start na pustej bazie; zgodność z ERD |
-| M1-03 | Ty | Repozytorium użytkowników, serwis, normalizacja e-maila, rejestracja i CRUD | Publicznie powstaje tylko klient; pełny CRUD administracyjny działa |
-| M1-04 | Ty | Logowanie, wylogowanie, sesja, role, CSRF, odpowiedzi błędów | Testy rozróżniają błędne dane, brak logowania i brak uprawnień |
+| M1-01 | Osoba 1 | Szkielet Spring Boot, Gradle Wrapper, PostgreSQL w Compose, konfiguracja profili i CI | Projekt buduje się Wrapperem; konfiguracja nie zawiera sekretów |
+| M1-02 | Osoba 1 | Zamrożenie modelu; wszystkie encje, relacje i migracja V1 | Model pokrywa cały zakres; start na pustej bazie; zgodność z ERD |
+| M1-03 | Osoba 1 | Repozytorium użytkowników, serwis, normalizacja e-maila, rejestracja i CRUD | Publicznie powstaje tylko klient; pełny CRUD administracyjny działa |
+| M1-04 | Osoba 1 | Logowanie, wylogowanie, sesja, role, CSRF, odpowiedzi błędów | Testy rozróżniają błędne dane, brak logowania i brak uprawnień |
 | M1-05 | Osoba 2 | DTO rejestracji, tworzenia i edycji użytkownika, odpowiedzi i `UserMapper`; testy walidacji | Kontrakt z architektury; brak pola roli w rejestracji i hasła w odpowiedzi |
 | M1-06 | Osoba 3 | Testy integracyjne migracji i mapowań JPA na PostgreSQL; przegląd ERD | Pusta baza startuje; relacja filmu z wieloma kategoriami i ograniczenia bazy sprawdzone |
 | M1-07 | Osoba 4 | Testy HTTP uwierzytelniania/uprawnień i CRUD; przykłady zapytań | Scenariusze dla anonimowego, klienta, pracownika i administratora |
 | M1-08 | Osoba 2 | Dokumentacja walidacji i kontraktów użytkownika | Opisy wskazują faktyczne klasy i metody po implementacji |
 | M1-09 | Osoba 3 | Weryfikacja dokumentacji modelu i instrukcji bazy | ERD i pola odpowiadają migracji; instrukcja działa u tej osoby |
 | M1-10 | Osoba 4 | Szkic prezentacji M1 i scenariusz demo | Model, CRUD, logowanie i odmowa dostępu pokazane krok po kroku |
-| M1-11 | Ty | Integracja, przegląd, test czystego startu i przygotowanie PR | Całe M1 spełnia listę oddania; ustalony Reviewer |
+| M1-11 | Osoba 1 | Integracja, przegląd, test czystego startu i przygotowanie PR | Całe M1 spełnia listę oddania; ustalony Reviewer |
 
-Po przygotowaniu szkieletu i kontraktu DTO zadania M1-05, M1-06 i M1-07 można wykonywać równolegle. Testy integracyjne kończą się po udostępnieniu implementacji. Ty zachowujesz odpowiedzialność za M1-01 do M1-04 i M1-11, więc wykonujesz największą część pierwszego etapu.
+Zadania M1-05, M1-06 i M1-07 mogą być weryfikowane równolegle. Po zmianach zespołu należy ponownie uruchomić testy integracyjne i uzgodnić końcową wersję etapu.
 
 ## 5. Proponowane M2: katalog, repertuar i rezerwacje
 
@@ -85,12 +85,12 @@ Ten zakres nie został wyszczególniony w PDF; należy uzgodnić go 10 grudnia.
 | M2-02 | Osoba 2 | Wyszukiwanie po tytule i kategorii, paginacja | Wyniki filtrowania poprawne; brak duplikatów po połączeniu kategorii |
 | M2-03 | Osoba 3 | CRUD sal z różnymi pojemnościami | Pojemność dodatnia; zmiana/usunięcie nie psuje istniejących seansów |
 | M2-04 | Osoba 3 | Tworzenie, lista i edycja seansów | Film i sala istnieją; czas poprawny; brak nakładania seansów w jednej sali również współbieżnie |
-| M2-05 | Ty | `ReservationService`, limit x, transakcje i blokady | Nie da się przekroczyć pojemności ani limitu użytkownika dwoma równoległymi żądaniami |
+| M2-05 | Osoba 1 | `ReservationService`, limit x, transakcje i blokady | Nie da się przekroczyć pojemności ani limitu użytkownika dwoma równoległymi żądaniami |
 | M2-06 | Osoba 4 | REST tworzenia, listowania i anulowania własnych rezerwacji | Kontroler wywołuje gotowy serwis; cudze rezerwacje niedostępne |
-| M2-07 | Ty | Integracja scenariusza film -> seans -> rezerwacja | Działa na danych utworzonych przez API i po ponownym uruchomieniu |
+| M2-07 | Osoba 1 | Integracja scenariusza film -> seans -> rezerwacja | Działa na danych utworzonych przez API i po ponownym uruchomieniu |
 | M2-08 | Każdy w swoim module | Testy, dokumentacja klas/metod, endpointy i część prezentacji | Artefakty zgodne z działającym kodem |
 
-Kolejność integracji: katalog i sale -> seanse -> rdzeń rezerwacji -> API rezerwacji. Osoba 4 może wcześniej przygotować testy kontrolera z atrapą serwisu. Udostępnienie przez Ciebie podpisów metod `ReservationService` jest punktem odblokowania jej pracy.
+Kolejność integracji: katalog i sale -> seanse -> rdzeń rezerwacji -> API rezerwacji. Osoba 4 może wcześniej przygotować testy kontrolera z atrapą serwisu. Podpisy metod `ReservationService` stanowią kontrakt dla integracji modułu.
 
 ## 6. Proponowane M3: rekomendacje, statystyki i e-maile
 
@@ -101,7 +101,7 @@ Ten zakres wymaga uzgodnienia 14 stycznia.
 | M3-01 | Osoba 2 | Proste rekomendacje na podstawie kategorii rezerwowanych filmów | Wynik deterministyczny; przy braku historii lista popularnych nadchodzących filmów |
 | M3-02 | Osoba 3 | Statystyki rezerwacji i wykorzystania sal w okresie | Zliczane aktywne rezerwacje i bilety; anulowane pomijane; uprawnienia pracownika/admina |
 | M3-03 | Osoba 4 | E-mail po utworzeniu/anulowaniu rezerwacji, lokalny SMTP do demonstracji | Wiadomość zawiera właściwy seans i liczbę biletów; wysyłka dopiero po zatwierdzeniu transakcji |
-| M3-04 | Ty | Przegląd integracji, testy przekrojowe i poprawki wspólnego fundamentu | Cała ścieżka działa; błędy SMTP nie cofają rezerwacji |
+| M3-04 | Osoba 1 | Przegląd integracji, testy przekrojowe i poprawki wspólnego fundamentu | Cała ścieżka działa; błędy SMTP nie cofają rezerwacji |
 | M3-05 | Każdy w swoim module | Uzupełnienie dokumentacji i prezentacji końcowej | Cztery osoby potrafią pokazać i wyjaśnić swój fragment |
 
 Wersja podstawowa nie wymaga uczenia maszynowego do rekomendacji. Statystyki opisują rezerwacje, nie rzeczywiste przychody, bo model nie obejmuje płatności.
@@ -113,7 +113,7 @@ Wersja podstawowa nie wymaga uczenia maszynowego do rekomendacji. Statystyki opi
 3. Jeden końcowy PR etapu kierujemy do gałęzi głównej. W opisie podajemy zakres, wkład osób, dokumentację, wykonane testy, sposób demo i znane ograniczenia. Dodajemy prowadzącą jako Reviewer; sam link do kodu nie spełnia tego warunku ze slajdów.
 4. Commity opisują konkretne działanie i powód. Przykład: `M1: dodaj walidację e-maila i blokadę duplikatów kont`. Zmian schematu nie ukrywamy w commicie dotyczącym innej funkcji.
 5. Migracje zatwierdzonego etapu pozostają niezmienne. Nowe zmiany dostają kolejne numery Flyway; przed równoległą pracą uzgadniamy numerację.
-6. Wspólne pliki, zwłaszcza konfigurację bezpieczeństwa i początkową migrację, integrujesz Ty. Koledzy zgłaszają potrzebne zmiany w PR, zamiast niezależnie przepisywać fundament.
+6. Zmiany we wspólnych plikach, zwłaszcza konfiguracji bezpieczeństwa i migracjach, wymagają uzgodnienia w zespole.
 
 Wersja M1 jest przygotowana na gałęzi `m1`; `main` jest gałęzią główną. PR i dodanie prowadzącej wymagają osobnego sprawdzenia na GitHub.
 
@@ -143,4 +143,4 @@ Wersja M1 jest przygotowana na gałęzi `m1`; `main` jest gałęzią główną. 
 
 Nie planujemy w wersji podstawowej płatności, wielu kin, map miejsc, infrastruktury chmurowej ani rozbudowanego frontendowego panelu. Te funkcje nie wynikają ze slajdów. Najpierw pełny backend i materiały oceniane; prosty frontend można dodać później, jeśli zespół będzie miał czas.
 
-Kontekst do przekazania zespołowi można przygotować w rozmowie na podstawie aktualnego stanu projektu.
+Dokumentacja implementacji i API jest aktualizowana wraz z kodem.

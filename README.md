@@ -1,23 +1,22 @@
-# realmadryt
+# System obsługi kina
 
-Projekt grupowy z przedmiotu Technologie obiektowe: system do obsługi jednego kina z wieloma salami.
+Projekt zespołowy realizowany w ramach przedmiotu Technologie obiektowe. Aplikacja wspiera obsługę jednego kina z wieloma salami o różnej pojemności.
 
 ## Stan projektu
 
-Na 2 grudnia 2026 implementacja jest w toku: powstały szkielet, migracja, model JPA, obsługa kont i serwis rezerwacji. Kompilacja, testy jednostkowe oraz testy HTTP i współbieżności na PostgreSQL zostały uruchomione. Nadal potrzebne są dalsze testy i integracja zespołu. Dokumenty planu opisują również przyszłe funkcje.
+W ramach prac nad M1 przygotowano model obiektowy i bazodanowy, rejestrację oraz obsługę kont użytkowników, uwierzytelnianie i autoryzację. Zaimplementowano także wewnętrzny serwis rezerwacji z kontrolą limitów i pojemności sali. Dalszy rozwój obejmuje katalog filmów, repertuar, publiczny interfejs rezerwacji, wyszukiwanie, rekomendacje, statystyki i powiadomienia e-mail.
 
-## Dokumentacja startowa
+## Dokumentacja
 
-- [Plan zespołu](docs/PLAN_ZESPOLU.md) - wymagania z PDF, terminy, zadania dla czterech osób i kryteria oddania.
-- [Architektura](docs/ARCHITEKTURA.md) - proponowany stos, model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
-- [Plan Twojej części](docs/PLAN_MOJEJ_CZESCI.md) - kolejność implementacji, zależności, testy i warunki przekazania pracy dalej.
-- [API M1 i demonstracja](docs/API_M1.md) - aktualne endpointy, sesja, CSRF i sposób prezentacji.
+- [Plan projektu](docs/PLAN_ZESPOLU.md) — wymagania, harmonogram, zadania i kryteria odbioru.
+- [Architektura](docs/ARCHITEKTURA.md) — model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
+- [API M1 i demonstracja](docs/API_M1.md) — endpointy, sesja, CSRF oraz przykłady żądań.
 
-Według otrzymanych slajdów termin oddania M1 to **3 grudnia 2026**. Zakresy M2 i M3 są propozycją zespołu do potwierdzenia z prowadzącą.
+Zakresy M2 i M3 opisane w planie mają charakter propozycji do uzgodnienia z prowadzącą.
 
-## Konfiguracja robocza
+## Technologie i uruchomienie
 
-Planowany zestaw: Java 21, Spring Boot 4.2.0, Gradle Wrapper 9.1.0, PostgreSQL 17.7. Skopiuj `.env.example` do `.env`, ustaw własne dane i uzgodniony limit biletów. Docker Compose odczytuje `.env` automatycznie, lecz aplikacja uruchamiana bezpośrednio przez Gradle wymaga ustawienia tych zmiennych również w środowisku procesu.
+Projekt wykorzystuje Java 21, Spring Boot 4.2.0, Gradle Wrapper 9.1.0, PostgreSQL 17.7, Flyway i Docker Compose. Plik `.env.example` zawiera wzór konfiguracji bazy i konta administratora. Po skopiowaniu go do `.env` należy ustawić własne dane. Docker Compose odczytuje `.env` automatycznie; aplikacja uruchamiana przez Gradle wymaga tych samych zmiennych w środowisku procesu.
 
 Przykładowe uruchomienie w PowerShell (zmienne ustaw na własne wartości, identyczne jak w `.env`):
 
