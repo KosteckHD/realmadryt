@@ -52,7 +52,10 @@ class AuthHttpIntegrationTest {
  }
  @Test void roleFieldCannotBeSuppliedDuringRegistration()throws Exception {
   var token=csrf();String body="{\"firstName\":\"Anna\",\"lastName\":\"Nowak\",\"email\":\"anna@example.com\",\"password\":\"secure-password\",\"role\":\"ADMIN\"}";
-  assertEquals(400,send("/api/auth/register","POST",body,"application/json",token).statusCode());
+  var response=send("/api/auth/register","POST",body,"application/json",token);
+  assertEquals(400,response.statusCode());
+  assertTrue(response.headers().firstValue("Content-Type").orElse("").startsWith("application/problem+json"));
+  assertTrue(response.body().contains("Niepoprawny format"));
  }
  @Test void caseInsensitiveDuplicateEmailIsRejected() throws Exception {
   var token=csrf();
