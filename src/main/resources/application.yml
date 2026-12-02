@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: cinema
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+cinema:
+  max-tickets-per-user-per-screening: ${MAX_TICKETS_PER_USER_PER_SCREENING}
