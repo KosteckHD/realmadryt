@@ -13,9 +13,11 @@ import pl.realmadryt.cinema.movie.Category;
 import pl.realmadryt.cinema.movie.Movie;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.ActiveProfiles;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-@SpringBootTest(properties="cinema.max-tickets-per-user-per-screening=4")
+@SpringBootTest
+@ActiveProfiles("test")
 class ReservationConcurrencyIntegrationTest {
  static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:17.7");
  static { POSTGRES.start(); }

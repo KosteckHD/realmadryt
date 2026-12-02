@@ -26,9 +26,9 @@ Zadanie zespołu: M1-01.
 
 - [ ] Wygenerować projekt Java 21 / Spring Boot 4.2.0 / Gradle zgodny z dokumentacją; sprawdzić dostępność właściwego JDK i działanie Dockera u zespołu.
 - [x] Dodać Gradle Wrapper (`gradlew`, `gradlew.bat`, pliki wrappera); zapisać dokładne wersje w README. Osoby w zespole nie muszą instalować globalnego Gradle.
-- [ ] Dodać MVC, JPA, Security, Validation, PostgreSQL, Flyway oraz odpowiednie moduły testowe. Przy inicjalizacji sprawdzić nazwy starterów właściwe dla wybranej wersji Boot.
+- [x] Dodać MVC, JPA, Security, Validation, PostgreSQL, Flyway oraz odpowiednie moduły testowe. Przy inicjalizacji sprawdzić nazwy starterów właściwe dla wybranej wersji Boot.
 - [x] Dodać `compose.yaml` z bazą, trwałym wolumenem i healthcheckiem; przypiąć wersję obrazu. Nie używać zmiennego `latest`.
-- [ ] Dodać konfigurację `local` i `test`, wzór zmiennych `.env.example` i `.gitignore`. Baza i startowy administrator korzystają z lokalnych/env danych dostępowych.
+- [x] Dodać konfigurację `local` i `test`, wzór zmiennych `.env.example` i `.gitignore`. Baza i startowy administrator korzystają z lokalnych/env danych dostępowych.
 - [x] Dodać podstawowe CI budujące aplikację i uruchamiające testy; na runnerze dostępny Docker dla Testcontainers.
 - [x] Udokumentować pierwsze polecenia startu. Dane demonstracyjne, jeśli potrzebne, ładować jawnie w profilu demonstracyjnym.
 
@@ -57,9 +57,9 @@ Planowane klasy: `UserRepository`, `UserService`, `UserController`, `AuthControl
 - [x] `createUser(request)` jest operacją administratora, umożliwiającą utworzenie klienta lub pracownika.
 - [x] Dodać odczyt/listę, edycję i usunięcie użytkownika; listy stronicować.
 - [x] Dodać `getCurrentUser()` i `updateOwnProfile()`; dane sesji identyfikują konto po niezmiennym id, aby zmiana e-maila nie psuła sesji.
-- [ ] Normalizować e-mail i mapować naruszenie jego unikalności na `409`, również przy równoległym zapisie.
+- [x] Normalizować e-mail i mapować naruszenie jego unikalności na `409`, również przy równoległym zapisie.
 - [x] Odrzucać nieznane pola w DTO kont; walidować dane przed zapisem. Nie umożliwiać zmiany roli przez DTO profilu.
-- [ ] Wprowadzić `ProblemDetail` i spójne mapowanie błędów walidacji, braku rekordu i konfliktów. Opisać również błędy filtrów bezpieczeństwa.
+- [x] Wprowadzić `ProblemDetail` i spójne mapowanie błędów walidacji, braku rekordu i konfliktów. Opisać również błędy filtrów bezpieczeństwa.
 - [x] Ustalić usuwanie: konto bez rezerwacji można usunąć fizycznie; konto z historią daje `409`. Administrator nie usuwa siebie. To pozwala pokazać rzeczywiste DELETE bez niszczenia historii.
 
 Warunek odbioru: CRUD działa dla administratora, zwykły klient widzi i zmienia jedynie własny profil. Odpowiedzi nigdy nie zawierają hasła ani hasha.
