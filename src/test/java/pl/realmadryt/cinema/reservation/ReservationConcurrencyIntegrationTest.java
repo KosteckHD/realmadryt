@@ -55,6 +55,19 @@ class ReservationConcurrencyIntegrationTest {
  @Test void simultaneousRequestsCannotExceedPerUserLimit()throws Exception{
   assertEquals(1,compete(user1,3,user1,3));assertEquals(3,total());
  }
+ @Test void limitIsAggregatedAcrossReservationsAndCancellationIsIdempotent(){
+  var first=reservations.createForUser(user1,screening,2);
+  reservations.createForUser(user1,screening,2);
+  assertEquals(4,total());
+  assertThrows(pl.realmadryt.cinema.common.ApiException.class,()->reservations.createForUser(user1,screening,1));
+  var cancelled=reservations.cancelOwn(user1,first.id());
+  var cancelledAgain=reservations.cancelOwn(user1,first.id());
+  assertEquals(ReservationStatus.CANCELLED,cancelled.status());
+  assertEquals(cancelled.cancelledAt(),cancelledAgain.cancelledAt());
+  assertEquals(2,total());
+  reservations.createForUser(user1,screening,2);
+  assertEquals(4,total());
+ }
  @Test void schemaEnforcesConstraintsAndSupportsManyCategories(){
   assertThrows(org.springframework.dao.DataIntegrityViolationException.class,()->db.update("insert into rooms(name,capacity) values ('Zero',0)"));
   assertThrows(org.springframework.dao.DataIntegrityViolationException.class,()->db.update("insert into users(first_name,last_name,email,password_hash,role,created_at) values ('C','C','a@example.test','hash','CUSTOMER',now())"));
