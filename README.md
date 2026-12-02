@@ -12,6 +12,7 @@ W ramach prac nad M1 przygotowano model obiektowy i bazodanowy, rejestrację ora
 - [Architektura](docs/ARCHITEKTURA.md) — model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
 - [API M1 i demonstracja](docs/API_M1.md) — endpointy, sesja, CSRF oraz przykłady żądań.
 - [Kontrakty i walidacja kont](docs/KONTRAKTY_UZYTKOWNIKA.md) — DTO użytkownika, reguły walidacji i ich testy.
+- [Weryfikacja modelu i bazy](docs/MODEL_I_BAZA.md) — testy migracji i mapowań JPA, przegląd diagramów względem schematu.
 
 Zakresy M2 i M3 opisane w planie mają charakter propozycji do uzgodnienia z prowadzącą.
 
@@ -32,6 +33,16 @@ $env:ADMIN_PASSWORD = '<haslo-administratora>'
 $env:MAX_TICKETS_PER_USER_PER_SCREENING = '4'
 .\gradlew.bat build
 .\gradlew.bat bootRun --args='--spring.profiles.active=local'
+```
+
+Odpowiednik dla macOS i Linuxa (bash/zsh). Polecenie `set -a` eksportuje zmienne z `.env` do środowiska aplikacji, więc nie trzeba ustawiać ich drugi raz:
+
+```bash
+cp .env.example .env   # następnie ustaw własne hasła w .env
+docker compose up -d db
+set -a; source .env; set +a
+./gradlew build
+./gradlew bootRun --args='--spring.profiles.active=local'
 ```
 
 Testy wymagają działającego Dockera oraz, przy pierwszym uruchomieniu, dostępu do repozytoriów Gradle i obrazów kontenerów. Konto administratora w profilu `local` tworzone jest z `ADMIN_EMAIL` i `ADMIN_PASSWORD`; hasło powinno mieć 12 znaków i nie więcej niż 72 bajty UTF-8. Limit `MAX_TICKETS_PER_USER_PER_SCREENING` musi być dodatni; wartość w przykładzie jest demonstracyjna. Profil `local` sprawdzono na osobnej bazie PostgreSQL i zmienionym porcie HTTP: migracja wykonała się przy pierwszym starcie, a konto administratora działało także po restarcie. Compose sprawdzono na porcie 15433; w razie zajętego portu 5432 ustaw ten sam wolny `POSTGRES_PORT` w `.env` i w środowisku aplikacji.
