@@ -7,6 +7,10 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
+import jakarta.persistence.EntityManager;
+import org.springframework.transaction.support.TransactionTemplate;
+import pl.realmadryt.cinema.movie.Category;
+import pl.realmadryt.cinema.movie.Movie;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -22,6 +26,8 @@ class ReservationConcurrencyIntegrationTest {
  }
  @Autowired JdbcTemplate db;
  @Autowired ReservationService reservations;
+ @Autowired EntityManager entityManager;
+ @Autowired TransactionTemplate transactions;
  long screening,user1,user2;
  @BeforeEach void setup(){
   db.update("delete from reservations");db.update("delete from screenings");db.update("delete from movie_categories");db.update("delete from categories");db.update("delete from movies");db.update("delete from rooms");db.update("delete from users");
@@ -59,6 +65,17 @@ class ReservationConcurrencyIntegrationTest {
   db.update("insert into movie_categories(movie_id,category_id) values (?,?),(?,?)",movie,first,movie,second);
   assertEquals(2,db.queryForObject("select count(*) from movie_categories where movie_id=?",Integer.class,movie));
   assertThrows(org.springframework.dao.DataIntegrityViolationException.class,()->db.update("insert into categories(name) values ('dramat')"));
+ }
+ @Test void jpaPersistsAndLoadsMultipleCategoriesWithoutDeletingSharedCategory(){
+  transactions.executeWithoutResult(status->{
+   var drama=new Category("Dramat");var comedy=new Category("Komedia");
+   entityManager.persist(drama);entityManager.persist(comedy);
+   var movie=new Movie("Nowy film",null,90);movie.assignCategories(java.util.Set.of(drama,comedy));
+   entityManager.persist(movie);entityManager.flush();var id=movie.getId();entityManager.clear();
+   var loaded=entityManager.find(Movie.class,id);assertEquals(2,loaded.getCategories().size());
+   entityManager.remove(loaded);entityManager.flush();
+   assertEquals(2,entityManager.createQuery("select count(c) from Category c",Long.class).getSingleResult());
+  });
  }
  @Test void cancellationAndCreationKeepCapacityConsistent()throws Exception{
   var old=reservations.createForUser(user1,screening,4);reservations.createForUser(user2,screening,1);
