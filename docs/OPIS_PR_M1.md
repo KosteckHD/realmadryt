@@ -12,7 +12,7 @@ Tytuł: **M1: model systemu kina i obsługa kont użytkowników**
 
 ## Weryfikacja
 
-- `gradlew.bat build` na Java 21 i PostgreSQL 17.7 w Testcontainers: 23 testy zakończone powodzeniem na kodzie z commita `9ae397b`.
+- `gradlew.bat build` na Java 21 i PostgreSQL 17.7 w Testcontainers: 25 testów zakończonych powodzeniem na kodzie z commita `743f9c2`.
 - Osobna baza: start na pustej bazie, migracja V1, logowanie administratora i ponowny start na tej samej bazie zakończone powodzeniem.
 - Docker Compose: osobny projekt z bazą na porcie 15433 osiągnął stan `healthy`.
 
