@@ -12,6 +12,7 @@ Na 2 grudnia 2026 implementacja jest w toku: powstały szkielet, migracja, model
 - [Architektura](docs/ARCHITEKTURA.md) - proponowany stos, model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
 - [Plan Twojej części](docs/PLAN_MOJEJ_CZESCI.md) - kolejność implementacji, zależności, testy i warunki przekazania pracy dalej.
 - [API M1 i demonstracja](docs/API_M1.md) - aktualne endpointy, sesja, CSRF i sposób prezentacji.
+- [Kontekst dla zespołu i agentów](docs/przekazanie/KONTEKST_PROJEKTU.md) - stan kodu, zadania dla czterech osób i zasady kontynuacji.
 
 Według otrzymanych slajdów termin oddania M1 to **3 grudnia 2026**. Zakresy M2 i M3 są propozycją zespołu do potwierdzenia z prowadzącą.
 

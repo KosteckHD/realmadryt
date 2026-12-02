@@ -1,6 +1,6 @@
 # Plan zespołu: system obsługi kina
 
-Data planu: 2 grudnia 2026. Status: propozycja do realizacji, bez zaimplementowanego backendu.
+Data planu: 2 grudnia 2026. Podział i zakresy dalszych etapów są propozycją. Bieżący stan kodu i zadania do przekazania opisuje [kontekst projektu](przekazanie/KONTEKST_PROJEKTU.md).
 
 ## 1. Źródło wymagań i zakres ustaleń
 
@@ -57,7 +57,7 @@ Każdy właściciel rozwija kod swojego modułu, jego testy, dokumentację endpo
 
 ## 4. M1: zadania czterech osób
 
-Identyfikatory zadań można później skopiować do GitHub Issues. Wszystkie są obecnie niewykonane.
+Identyfikatory zadań można skopiować do GitHub Issues. Część M1 została już wykonana; aktualny stan podaje plik przekazania.
 
 | ID | Właściciel | Zadanie i rezultat | Zależność / kryterium odbioru |
 | --- | --- | --- | --- |
@@ -109,13 +109,13 @@ Wersja podstawowa nie wymaga uczenia maszynowego do rekomendacji. Statystyki opi
 ## 7. Współpraca w GitHub
 
 1. Gałęzie etapów muszą nazywać się `m1`, `m2`, `m3`, zgodnie ze slajdami. Każda powstaje z aktualnej gałęzi głównej. `m2` tworzymy po dodaniu M1 do głównej, `m3` po dodaniu M2.
-2. Zadania realizujemy na krótkich gałęziach, np. `codex/m1-user-dto` albo `codex/m2-movie-crud`, utworzonych z aktywnej gałęzi etapu. PR zadania trafia do `m1`/`m2`/`m3`.
+2. Na życzenie właściciela projektu obecnie pracujemy na jednej gałęzi etapu `m1`; przed równoległą pracą uzgadniamy obszary i kolejność zmian, a przed wypchnięciem pobieramy aktualny stan. Zmiany na `main` przez PR etapu.
 3. Jeden końcowy PR etapu kierujemy do gałęzi głównej. W opisie podajemy zakres, wkład osób, dokumentację, wykonane testy, sposób demo i znane ograniczenia. Dodajemy prowadzącą jako Reviewer; sam link do kodu nie spełnia tego warunku ze slajdów.
 4. Commity opisują konkretne działanie i powód. Przykład: `M1: dodaj walidację e-maila i blokadę duplikatów kont`. Zmian schematu nie ukrywamy w commicie dotyczącym innej funkcji.
 5. Migracje zatwierdzonego etapu pozostają niezmienne. Nowe zmiany dostają kolejne numery Flyway; przed równoległą pracą uzgadniamy numerację.
 6. Wspólne pliki, zwłaszcza konfigurację bezpieczeństwa i początkową migrację, integrujesz Ty. Koledzy zgłaszają potrzebne zmiany w PR, zamiast niezależnie przepisywać fundament.
 
-Aktualnie repozytorium ma gałąź `main` i zdalne `origin` na GitHub. Ten plan nie tworzy gałęzi, commitów ani PR.
+Wersja M1 jest przygotowana na gałęzi `m1`; `main` jest gałęzią główną. PR i dodanie prowadzącej wymagają osobnego sprawdzenia na GitHub.
 
 ## 8. Lista oddania każdego etapu
 
@@ -143,4 +143,4 @@ Aktualnie repozytorium ma gałąź `main` i zdalne `origin` na GitHub. Ten plan 
 
 Nie planujemy w wersji podstawowej płatności, wielu kin, map miejsc, infrastruktury chmurowej ani rozbudowanego frontendowego panelu. Te funkcje nie wynikają ze slajdów. Najpierw pełny backend i materiały oceniane; prosty frontend można dodać później, jeśli zespół będzie miał czas.
 
-Na późniejszą prośbę powstanie plik kontekstu przekazania oparty na faktycznym stanie kodu. Zakres tego pliku i moment przekazania opisuje [plan Twojej części](PLAN_MOJEJ_CZESCI.md).
+Plik kontekstu przekazania znajduje się w [kontekście projektu](przekazanie/KONTEKST_PROJEKTU.md); należy aktualizować go po istotnych zmianach.
