@@ -1,6 +1,6 @@
 # Plan zespołu: system obsługi kina
 
-Data planu: 2 grudnia 2026. Podział i zakresy dalszych etapów są propozycją. Bieżący stan kodu i zadania do przekazania opisuje [kontekst projektu](przekazanie/KONTEKST_PROJEKTU.md).
+Data planu: 2 grudnia 2026. Podział i zakresy dalszych etapów są propozycją. Bieżący stan kodu opisują README i dokumentacja API.
 
 ## 1. Źródło wymagań i zakres ustaleń
 
@@ -57,7 +57,7 @@ Każdy właściciel rozwija kod swojego modułu, jego testy, dokumentację endpo
 
 ## 4. M1: zadania czterech osób
 
-Identyfikatory zadań można skopiować do GitHub Issues. Część M1 została już wykonana; aktualny stan podaje plik przekazania.
+Identyfikatory zadań można skopiować do GitHub Issues. Część M1 została już wykonana; aktualny stan opisują README i dokumentacja API.
 
 | ID | Właściciel | Zadanie i rezultat | Zależność / kryterium odbioru |
 | --- | --- | --- | --- |
@@ -143,4 +143,4 @@ Wersja M1 jest przygotowana na gałęzi `m1`; `main` jest gałęzią główną. 
 
 Nie planujemy w wersji podstawowej płatności, wielu kin, map miejsc, infrastruktury chmurowej ani rozbudowanego frontendowego panelu. Te funkcje nie wynikają ze slajdów. Najpierw pełny backend i materiały oceniane; prosty frontend można dodać później, jeśli zespół będzie miał czas.
 
-Plik kontekstu przekazania znajduje się w [kontekście projektu](przekazanie/KONTEKST_PROJEKTU.md); należy aktualizować go po istotnych zmianach.
+Kontekst do przekazania zespołowi można przygotować w rozmowie na podstawie aktualnego stanu projektu.
