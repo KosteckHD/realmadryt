@@ -92,4 +92,4 @@ Instrukcję z README sprawdzono pod kątem zgodności z `compose.yaml`, `.env.ex
 
 - Scenariusze SQL z `SchemaMigrationIntegrationTest` (30 oczekiwanych odrzuceń oraz poprawne zapisy) sprawdzono ręcznie na PostgreSQL z migracją V1: każdy zakończył się oczekiwanym kodem SQLSTATE.
 - `DomainModelInvariantsTest`: 5 testów, wszystkie przechodzą.
-- Pełny build na PostgreSQL 17.7 w Testcontainers: wynik do uzupełnienia po uruchomieniu `./gradlew build` przed oddaniem.
+- Pełny build na PostgreSQL 17.7 w Testcontainers: przechodzi w GitHub Actions (Build and test #5, commit `b271be1`).
