@@ -4,6 +4,15 @@
 użytkowników i uwierzytelniania. Publiczne API rezerwacji powstanie w
 <Badge type="info" text="M2" />.
 
+::: tip Interaktywna dokumentacja (Swagger UI)
+Po uruchomieniu aplikacji pełna, generowana automatycznie z kodu dokumentacja jest dostępna pod
+[`/swagger-ui.html`](http://localhost:8080/swagger-ui.html), a specyfikacja OpenAPI 3 w formacie JSON pod
+[`/v3/api-docs`](http://localhost:8080/v3/api-docs). Aby testować chronione endpointy przez „Try it out”:
+pobierz token z `GET /api/auth/csrf`, wklej go w **Authorize → csrf**, zaloguj się przez `POST /api/auth/login`,
+a następnie pobierz nowy token CSRF (zmienia się po zalogowaniu). Dokumentację można wyłączyć zmienną
+`API_DOCS_ENABLED=false`.
+:::
+
 ## Uwierzytelnianie i sesja
 
 | Metoda | Ścieżka | Dostęp | Wynik |
