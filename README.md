@@ -48,3 +48,6 @@ set -a; source .env; set +a
 Testy wymagają działającego Dockera oraz, przy pierwszym uruchomieniu, dostępu do repozytoriów Gradle i obrazów kontenerów. Konto administratora w profilu `local` tworzone jest z `ADMIN_EMAIL` i `ADMIN_PASSWORD`; hasło powinno mieć 12 znaków i nie więcej niż 72 bajty UTF-8. Limit `MAX_TICKETS_PER_USER_PER_SCREENING` musi być dodatni; wartość w przykładzie jest demonstracyjna. Profil `local` sprawdzono na osobnej bazie PostgreSQL i zmienionym porcie HTTP: migracja wykonała się przy pierwszym starcie, a konto administratora działało także po restarcie. Compose sprawdzono na porcie 15433; w razie zajętego portu 5432 ustaw ten sam wolny `POSTGRES_PORT` w `.env` i w środowisku aplikacji.
 
 Metody `ReservationService` publikują zdarzenia w transakcji. Przyszły odbiorca wiadomości e-mail musi korzystać z `@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)`, aby nie wysyłać powiadomienia dla wycofanej transakcji. Testy na PostgreSQL obejmują równoczesną rezerwację ostatniego miejsca, limit użytkownika oraz anulowanie i tworzenie rezerwacji.
+
+## Prezentacja
+Prezentacja dotycząca `M1` znajduje się w pliku [M1_prezentacja](./M1_prezentacja.pdf)
