@@ -1,0 +1,7 @@
+cinema:
+  max-tickets-per-user-per-screening: 4
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
