@@ -1,6 +1,6 @@
 # Proponowana architektura i kontrakty
 
-Data: 2 grudnia 2026. Dokument opisuje model i architekturę docelową. Encje, migracja, API kont oraz rdzeń rezerwacji są już zaimplementowane; pozostałe moduły i endpointy M2/M3 są planowane. Aktualny zakres API kont opisuje [API M1](API_M1.md).
+Dokument opisuje model i architekturę docelową. Działające operacje opisują [API kont](API_M1.md) i [API filmów](API_FILMY.md). Zakres kolejnych prac zawiera [plan M2](PLAN_PRACY_4_OSOBY.md).
 
 ## 1. Stos i organizacja
 
@@ -68,11 +68,20 @@ classDiagram
     String description
     int durationMinutes
     Set~Category~ categories
+    updateDetails()
     assignCategories()
   }
   class Category {
     Long id
     String name
+    rename()
+  }
+  class SelectedMovie {
+    SelectedMovieId id
+  }
+  class SelectedMovieId {
+    Long userId
+    Long movieId
   }
   class Room {
     Long id
@@ -98,6 +107,7 @@ classDiagram
     CANCELLED
   }
   User --> Role
+  SelectedMovie *-- SelectedMovieId
   Movie "0..*" -- "0..*" Category
   Movie "1" <-- "0..*" Screening
   Room "1" <-- "0..*" Screening
@@ -113,6 +123,8 @@ Powyższe klasy to model utrwalany. Statystyki i rekomendacje zaplanowano jako w
 ```mermaid
 erDiagram
   USERS ||--o{ RESERVATIONS : creates
+  USERS ||--o{ USER_SELECTED_MOVIES : selects
+  MOVIES ||--o{ USER_SELECTED_MOVIES : selected
   MOVIES ||--o{ SCREENINGS : shown_as
   ROOMS ||--o{ SCREENINGS : hosts
   SCREENINGS ||--o{ RESERVATIONS : has
@@ -142,6 +154,10 @@ erDiagram
     bigint movie_id PK,FK
     bigint category_id PK,FK
   }
+  USER_SELECTED_MOVIES {
+    bigint user_id PK,FK
+    bigint movie_id PK,FK
+  }
   ROOMS {
     bigint id PK
     text name UK
@@ -167,7 +183,9 @@ erDiagram
 
 Tabela połączeniowa nie wymaga oddzielnej klasy `MovieCategory`, dopóki przypisanie nie ma własnych dodatkowych atrybutów. Unikalność nazw kategorii zapewnia indeks wyrażenia `lower(name)`, dlatego nie oznaczono kolumny `name` jako osobnego klucza unikalnego.
 
-Reguły migracji V1:
+Migracja V2 dodaje `user_selected_movies`. Klucz złożony zabezpiecza przed powtórzeniem wyboru. Indeks po `movie_id` wspiera zliczanie zainteresowanych klientów. Limit 20 wyborów egzekwuje `SelectedMovieService` w transakcji z blokadą użytkownika.
+
+Reguły migracji V1
 
 1. Klucze główne tabel encji: `bigint generated ... as identity`, mapowane na `Long`; tabela połączeniowa ma złożony klucz główny.
 2. Obowiązkowe pola mają `NOT NULL`; opis filmu może być pusty. `cancelled_at` jest puste dla `CONFIRMED`, obowiązkowe dla `CANCELLED`.
@@ -252,13 +270,15 @@ Walidacja startowa: imię i nazwisko po trimowaniu 1-100 znaków, e-mail poprawn
 
 | Obszar | Kontrakt bazowy | Właściciel |
 | --- | --- | --- |
-| Filmy | `GET/POST /api/movies`, `GET/PUT/DELETE /api/movies/{id}`; `title`, `categoryId`, `page`, `size` jako filtry GET | Osoba 2 |
-| Kategorie | `GET/POST /api/categories`, `PUT/DELETE /api/categories/{id}`; `categoryIds` w DTO filmu | Osoba 2 |
-| Sale | `GET/POST /api/rooms`, `GET/PUT/DELETE /api/rooms/{id}` | Osoba 3 |
-| Seanse | `GET/POST /api/screenings`, `GET/PUT/DELETE /api/screenings/{id}`; filtry filmu, sali i czasu | Osoba 3 |
+| Filmy | `GET/POST /api/movies`, `GET/PUT/DELETE /api/movies/{id}`; `title`, `categoryId`, `minDuration`, `maxDuration`, `page`, `size` | Osoba 1 |
+| Kategorie | `GET/POST /api/categories`, `GET/PUT/DELETE /api/categories/{id}`; `categoryIds` w DTO filmu | Osoba 1 |
+| Wybór filmów | `GET /api/users/me/selected-movies`, `PUT/DELETE /api/users/me/selected-movies/{movieId}` | Osoba 1 |
+| Sale | `GET/POST /api/rooms`, `GET/PUT/DELETE /api/rooms/{id}` | Osoba 2 |
+| Seanse | `GET/POST /api/screenings`, `GET/PUT/DELETE /api/screenings/{id}`, `POST /api/screenings/{id}/cancel`; filtry filmu, sali, czasu i listy klienta | Osoba 3 |
+| Dostępność | `GET /api/screenings/{id}/availability` | Osoba 4 |
 | Rezerwacje | `POST /api/reservations`, `GET /api/reservations/me`, `GET /api/reservations/{id}`, `POST /api/reservations/{id}/cancel` | Osoba 4; integracja serwisu: zespół |
 | Rekomendacje | `GET /api/recommendations/me` | Osoba 2 |
-| Statystyki | `GET /api/statistics?from=...&to=...` | Osoba 3 |
+| Statystyki | `GET /api/statistics?from=...&to=...` | Osoba 4 |
 | E-mail | Wewnętrzny listener zdarzeń; bez publicznego endpointu wysyłania | Osoba 4 |
 
 `CreateReservationRequest` zawiera tylko `screeningId` i `ticketCount`. Id użytkownika pochodzi z sesji. Odczyt/anulowanie cudzej rezerwacji daje `404`; przekroczony limit, brak pojemności lub niedozwolony czas dają `409`. Listy są stronicowane, rozmiar strony ograniczony, np. do 100. Szczegóły pozostałych DTO będą dopisane przy uzgadnianiu zakresu etapów.

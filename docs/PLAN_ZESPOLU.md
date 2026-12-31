@@ -1,5 +1,7 @@
 # Plan zespołu: system obsługi kina
 
+Aktualny podział zadań po scaleniu M1 zawiera [plan pracy M2](PLAN_PRACY_4_OSOBY.md). Poniżej znajduje się pierwotny harmonogram i zakres projektu.
+
 Data planu: 2 grudnia 2026. Podział i zakresy dalszych etapów są propozycją. Bieżący stan kodu opisują README i dokumentacja API.
 
 ## 1. Źródło wymagań i zakres ustaleń

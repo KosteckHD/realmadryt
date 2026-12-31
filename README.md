@@ -4,9 +4,12 @@ Projekt zespołowy realizowany w ramach przedmiotu Technologie obiektowe. Aplika
 
 ## Stan projektu
 
-W ramach prac nad M1 przygotowano model obiektowy i bazodanowy, rejestrację oraz obsługę kont użytkowników, uwierzytelnianie i autoryzację. Zaimplementowano także wewnętrzny serwis rezerwacji z kontrolą limitów i pojemności sali. Dalszy rozwój obejmuje katalog filmów, repertuar, publiczny interfejs rezerwacji, wyszukiwanie, rekomendacje, statystyki i powiadomienia e-mail.
+M1 obejmuje model obiektowy i bazodanowy, konta użytkowników, uwierzytelnianie, autoryzację i serwis rezerwacji z kontrolą limitów i pojemności sali. W M2 działają już CRUD filmów i kategorii, wyszukiwanie oraz prywatna lista do 20 filmów. Kolejne zadania obejmują sale, repertuar, API rezerwacji i statystyki.
 
 ## Dokumentacja
+
+- [Plan pracy M2](docs/PLAN_PRACY_4_OSOBY.md) — podział zadań, kontrakty między modułami i scenariusz integracji.
+- [API filmów i kategorii](docs/API_FILMY.md) — katalog, filtrowanie, lista klienta i przykłady.
 
 - [Plan projektu](docs/PLAN_ZESPOLU.md) — wymagania, harmonogram, zadania i kryteria odbioru.
 - [Architektura](docs/ARCHITEKTURA.md) — model obiektowy i bazodanowy, uprawnienia oraz kontrakty API.
