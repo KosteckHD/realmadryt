@@ -27,7 +27,7 @@ public class OpenApiConfig {
 
  @Bean OpenAPI cinemaOpenApi(){
   return new OpenAPI()
-   .info(new Info().title("System obsługi kina — API").version("M1").description("""
+   .info(new Info().title("System obsługi kina — API").version("M2").description("""
      Uwierzytelnianie oparte jest na sesji (cookie `JSESSIONID`) i ochronie CSRF.
 
      **Jak korzystać z „Try it out”:**
@@ -80,10 +80,13 @@ public class OpenApiConfig {
   api.getPaths().forEach((path,item)->item.readOperationsMap().forEach((method,op)->{
    boolean mutating=method!=PathItem.HttpMethod.GET&&method!=PathItem.HttpMethod.HEAD&&method!=PathItem.HttpMethod.OPTIONS;
    var requirement=new SecurityRequirement();
-   if(!PUBLIC_PATHS.contains(path))requirement.addList(SESSION);
+   boolean publicRead = method == PathItem.HttpMethod.GET && Set.of(
+     "/api/movies", "/api/movies/{id}", "/api/categories", "/api/categories/{id}").contains(path);
+   boolean requiresSession = !publicRead && !PUBLIC_PATHS.contains(path);
+   if(requiresSession)requirement.addList(SESSION);
    if(mutating)requirement.addList(CSRF);
    op.setSecurity(requirement.isEmpty()?List.of():List.of(requirement));
-   if(!PUBLIC_PATHS.contains(path)&&op.getResponses()!=null&&!op.getResponses().containsKey("401"))op.getResponses().addApiResponse("401",problem("Brak zalogowania"));
+   if(requiresSession&&op.getResponses()!=null&&!op.getResponses().containsKey("401"))op.getResponses().addApiResponse("401",problem("Brak zalogowania"));
    if(mutating&&op.getResponses()!=null&&!op.getResponses().containsKey("403"))op.getResponses().addApiResponse("403",problem("Brak uprawnień lub niepoprawny token CSRF"));
   }));
  }
