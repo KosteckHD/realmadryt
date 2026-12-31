@@ -14,7 +14,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /**
- * M1-06: migracja V1 na pustej bazie PostgreSQL oraz ograniczenia modelu bazodanowego.
+ * Migracje na pustej bazie PostgreSQL oraz ograniczenia modelu bazodanowego.
  *
  * <p>Start kontekstu Spring jest już sprawdzeniem zgodności encji ze schematem, bo profil
  * testowy używa {@code spring.jpa.hibernate.ddl-auto=validate}. Poniższe testy sprawdzają
@@ -52,7 +52,7 @@ class SchemaMigrationIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        for (var table : List.of("reservations", "screenings", "movie_categories", "categories", "movies", "rooms", "users")) {
+        for (var table : List.of("user_selected_movies", "reservations", "screenings", "movie_categories", "categories", "movies", "rooms", "users")) {
             db.update("delete from " + table);
         }
         user = insertUser("Anna", "Nowak", "anna@example.test", "CUSTOMER");
@@ -64,13 +64,30 @@ class SchemaMigrationIntegrationTest {
     // --- Migracja i struktura ---
 
     @Test
-    void flywayAppliesV1MigrationOnEmptyDatabase() {
+    void flywayAppliesMigrationsOnEmptyDatabase() {
         assertEquals(Boolean.TRUE, db.queryForObject(
                 "select success from flyway_schema_history where version = '1'", Boolean.class));
         var tables = db.queryForList(
                 "select table_name from information_schema.tables where table_schema = 'public' "
                         + "and table_name <> 'flyway_schema_history' order by table_name", String.class);
-        assertEquals(List.of("categories", "movie_categories", "movies", "reservations", "rooms", "screenings", "users"), tables);
+        assertEquals(List.of("categories", "movie_categories", "movies", "reservations", "rooms", "screenings",
+                "user_selected_movies", "users"), tables);
+        assertEquals(Boolean.TRUE, db.queryForObject(
+                "select success from flyway_schema_history where version = '2'", Boolean.class));
+    }
+
+    @Test
+    void selectedMoviesAreUniqueAndRemovedWithTheirOwnerOrMovie() {
+        long unused = insertMovie("Inny film", 90);
+        var insert = "insert into user_selected_movies(user_id, movie_id) values (?, ?)";
+        db.update(insert, user, unused);
+        db.update(insert, user, movie);
+        assertViolates(UNIQUE, () -> db.update(insert, user, movie));
+        assertViolates(FOREIGN_KEY, () -> db.update(insert, user, -1L));
+        db.update("delete from movies where id = ?", unused);
+        assertEquals(List.of(movie), db.queryForList("select movie_id from user_selected_movies", Long.class));
+        db.update("delete from users where id = ?", user);
+        assertEquals(0, db.queryForObject("select count(*) from user_selected_movies", Integer.class));
     }
 
     @Test
